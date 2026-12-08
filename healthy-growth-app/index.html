@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#15803D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Healthy Growth — AI Home Gym</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="phone-shell">
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <section id="login-view" class="view active">
+      <div class="login-container">
+        <div class="brand-hero">
+          <img src="./icon.svg" alt="Healthy Growth Logo" class="brand-logo" />
+          <span class="pill-tag">AI Home Gym Companion</span>
+          <h1 class="brand-title">Healthy Growth</h1>
+        </div>
+
+        <div class="card login-card">
+          <label for="input-nama" class="input-label">Nama</label>
+          <input
+            type="text"
+            id="input-nama"
+            class="text-input"
+            placeholder="Ketik namamu di sini..."
+            maxlength="24"
+            autocomplete="off"
+          />
+          <p id="login-error" class="error-msg hidden">Silakan masukkan namamu terlebih dahulu.</p>
+          <button id="btn-masuk" class="btn btn-primary btn-block">
+            <span>Mulai Hidup Sehat</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN APP SHELL ==================== -->
+    <section id="app-view" class="view">
+      <!-- Top App Bar -->
+      <header class="top-bar">
+        <div class="user-profile-head">
+          <img src="./icon.svg" alt="Logo" class="mini-app-avatar" />
+          <div class="user-greeting">
+            <p class="greeting-sub">Selamat berolahraga,</p>
+            <h2 id="label-sapaan" class="greeting-name">Halo, Atlet!</h2>
+          </div>
+        </div>
+        <button id="btn-open-settings" class="icon-btn" aria-label="Pengaturan" title="Pengaturan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Scrollable Tab Content Area -->
+      <main class="content-scroll">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <div id="tab-dashboard" class="tab-pane active">
+          <!-- Hero Rank Card -->
+          <div class="rank-hero-card">
+            <div class="rank-top-row">
+              <div class="rank-main-info">
+                <span class="rank-caption">PERINGKAT KEBUGARAN</span>
+                <div class="rank-badge-row">
+                  <span id="rank-emoji" class="rank-emoji-box">🌱</span>
+                  <h3 id="label-rank" class="rank-name">BEGINNER</h3>
+                </div>
+                <p id="rank-desc" class="rank-desc">Langkah awal menuju kebiasaan sehat</p>
+              </div>
+              <div class="score-bubble">
+                <span id="label-poin" class="score-num">0</span>
+                <span class="score-unit">POIN</span>
+              </div>
+            </div>
+
+            <div class="rank-progress-wrap">
+              <div class="rank-progress-labels">
+                <span>Progres Peringkat</span>
+                <span id="rank-next-info">0 / 50 Poin ke Active</span>
+              </div>
+              <div class="progress-track light-track">
+                <div id="rank-progress-bar" class="progress-fill white-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Body Stats Card -->
+          <div class="section-header">
+            <h4>Atribut Tubuh</h4>
+          </div>
+          <div class="card stats-group-card">
+            <div class="stat-row">
+              <div class="stat-icon vitality-bg">💚</div>
+              <div class="stat-info">
+                <div class="stat-head">
+                  <div>
+                    <span class="stat-title">Vitality</span>
+                    <span class="stat-sub">Squat</span>
+                  </div>
+                  <strong id="label-squat" class="stat-val-pill">0 Rep</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="bar-squat" class="progress-fill emerald-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat-row">
+              <div class="stat-icon agility-bg">⚡</div>
+              <div class="stat-info">
+                <div class="stat-head">
+                  <div>
+                    <span class="stat-title">Agility</span>
+                    <span class="stat-sub">Jumping Jack</span>
+                  </div>
+                  <strong id="label-jj" class="stat-val-pill">0 Rep</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="bar-jj" class="progress-fill leaf-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat-row">
+              <div class="stat-icon strength-bg">💪</div>
+              <div class="stat-info">
+                <div class="stat-head">
+                  <div>
+                    <span class="stat-title">Strength</span>
+                    <span class="stat-sub">Push-Up</span>
+                  </div>
+                  <strong id="label-pushup" class="stat-val-pill">0 Rep</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="bar-pushup" class="progress-fill forest-fill" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Target Section (Merged into Dashboard Scroll) -->
+          <div class="section-header">
+            <h4>Target Harian</h4>
+          </div>
+
+          <div class="card target-summary-card">
+            <div class="target-summary-top">
+              <div>
+                <span class="pill-tag">Target Harian</span>
+                <h3 id="target-headline">0 dari 3 Target Selesai</h3>
+                <p id="label-info-target">Capai minimal 5 repetisi di setiap gerakan hari ini!</p>
+              </div>
+              <div id="target-medal" class="target-medal">🎯</div>
+            </div>
+            <div class="progress-track">
+              <div id="bar-target-overall" class="progress-fill leaf-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="target-list">
+            <div id="card-target-squat" class="card target-item">
+              <div class="target-item-top">
+                <div class="target-left">
+                  <span id="icon-target-squat" class="target-status-icon">⏳</span>
+                  <div>
+                    <h5>Squat (Vitality)</h5>
+                    <p>Target harian: 5 repetisi</p>
+                  </div>
+                </div>
+                <span id="label-target-squat" class="target-count-pill">0 / 5 Rep</span>
+              </div>
+              <div class="progress-track">
+                <div id="bar-target-squat" class="progress-fill emerald-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="card-target-jj" class="card target-item">
+              <div class="target-item-top">
+                <div class="target-left">
+                  <span id="icon-target-jj" class="target-status-icon">⏳</span>
+                  <div>
+                    <h5>Jumping Jack (Agility)</h5>
+                    <p>Target harian: 5 repetisi</p>
+                  </div>
+                </div>
+                <span id="label-target-jj" class="target-count-pill">0 / 5 Rep</span>
+              </div>
+              <div class="progress-track">
+                <div id="bar-target-jj" class="progress-fill leaf-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="card-target-pushup" class="card target-item">
+              <div class="target-item-top">
+                <div class="target-left">
+                  <span id="icon-target-pushup" class="target-status-icon">⏳</span>
+                  <div>
+                    <h5>Push-Up (Strength)</h5>
+                    <p>Target harian: 5 repetisi</p>
+                  </div>
+                </div>
+                <span id="label-target-pushup" class="target-count-pill">0 / 5 Rep</span>
+              </div>
+              <div class="progress-track">
+                <div id="bar-target-pushup" class="progress-fill forest-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card rank-ladder-card">
+            <h4>Tangga Peringkat Healthy Growth</h4>
+            <div class="ladder-list">
+              <div class="ladder-step" data-tier="BEGINNER">
+                <span>🌱 <strong>Beginner</strong></span>
+                <span class="ladder-pts">0 – 49 Poin</span>
+              </div>
+              <div class="ladder-step" data-tier="ACTIVE">
+                <span>🌿 <strong>Active</strong></span>
+                <span class="ladder-pts">50 – 149 Poin</span>
+              </div>
+              <div class="ladder-step" data-tier="FIT">
+                <span>🌟 <strong>Fit</strong></span>
+                <span class="ladder-pts">150 – 299 Poin</span>
+              </div>
+              <div class="ladder-step" data-tier="ATHLETE">
+                <span>🏆 <strong>Athlete (Puncak)</strong></span>
+                <span class="ladder-pts">300+ Poin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: LIVE AI CAMERA WORKOUT ==================== -->
+        <div id="tab-workout" class="tab-pane">
+          <!-- Exercise Selector -->
+          <div class="exercise-selector">
+            <button class="ex-chip active" data-exercise="SQUAT">💚 Squat</button>
+            <button class="ex-chip" data-exercise="JUMPING_JACK">⚡ Jumping Jack</button>
+            <button class="ex-chip" data-exercise="PUSH_UP">💪 Push-Up</button>
+          </div>
+
+          <!-- Live Camera + Skeleton Canvas Viewport -->
+          <div class="camera-stage">
+            <video id="ai-video" class="mirrored" playsinline muted autoplay></video>
+            <canvas id="ai-canvas" class="mirrored"></canvas>
+
+            <!-- Top HUD: ML Posture Badge & Camera Controls -->
+            <div class="cam-hud-top">
+              <div id="hud-posture-pill" class="hud-pill hud-ok">
+                <span id="hud-posture-dot" class="hud-dot"></span>
+                <span id="hud-posture-text">ML Postur: Siap</span>
+              </div>
+              <div class="cam-ctrl-btns">
+                <button id="btn-flip-cam" class="cam-icon-btn" title="Ganti Kamera Depan/Belakang" aria-label="Ganti Kamera">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0-4.4-3.6-8-8-8-3.4 0-6.3 2.1-7.5 5.1"/><path d="M4 3v5h5"/><path d="M4 14c0 4.4 3.6 8 8 8 3.4 0 6.3-2.1 7.5-5.1"/><path d="M20 21v-5h-5"/></svg>
+                </button>
+                <button id="btn-toggle-tts" class="cam-icon-btn" title="Suara Pelatih AI" aria-label="Suara Pelatih">
+                  <span id="tts-icon-label">🔊</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Big Live Rep Counter Badge on Camera -->
+            <div class="cam-rep-floating">
+              <span id="cam-current-reps" class="cam-rep-num">0</span>
+              <span id="cam-current-ex-label" class="cam-rep-unit">SQUAT</span>
+            </div>
+
+            <!-- Bottom HUD: Pose Angle & Face Stamina -->
+            <div class="cam-hud-bottom">
+              <div id="hud-angle-pill" class="hud-pill hud-dark">
+                <span id="hud-angle-text">Sudut: --°</span>
+              </div>
+              <div id="hud-face-pill" class="hud-pill hud-dark">
+                <span id="hud-face-text">😊 Wajah: Segar</span>
+              </div>
+            </div>
+
+            <!-- Camera Idle / Loading Overlay -->
+            <div id="cam-overlay" class="cam-overlay">
+              <div class="cam-overlay-box">
+                <div id="cam-spinner" class="spinner hidden"></div>
+                <span id="cam-overlay-icon" class="cam-big-icon">📷</span>
+                <h4 id="cam-overlay-title">Kamera AI Siap</h4>
+                <p id="cam-overlay-desc">Menjalankan 4 AI langsung di perangkatmu: Deteksi Sendi, Klasifikasi Postur ML, Kontrol Suara, & Ekspresi Wajah.</p>
+                <button id="btn-start-cam" class="btn btn-primary">
+                  <span>Nyalakan Kamera AI</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Voice Feedback Banner (shown when listening) -->
+          <div id="voice-banner" class="voice-banner hidden">
+            <span class="mic-pulse">🎙️</span>
+            <span id="voice-banner-text">Mendengarkan... Ucapkan "Squat", "Jumping Jack", "Push Up", atau "Selesai"</span>
+          </div>
+
+          <!-- Live Session Mini Counters -->
+          <div class="card session-strip">
+            <div class="sess-col">
+              <span class="sess-lbl">Squat</span>
+              <strong id="sess-squat">0</strong>
+            </div>
+            <div class="sess-sep"></div>
+            <div class="sess-col">
+              <span class="sess-lbl">Jumping Jack</span>
+              <strong id="sess-jj">0</strong>
+            </div>
+            <div class="sess-sep"></div>
+            <div class="sess-col">
+              <span class="sess-lbl">Push-Up</span>
+              <strong id="sess-pushup">0</strong>
+            </div>
+          </div>
+
+          <!-- Voice Command & Finish Workout Actions -->
+          <div class="workout-actions">
+            <button id="btn-voice-cmd" class="btn btn-secondary">
+              <span>🎙️ Perintah Suara</span>
+            </button>
+            <button id="btn-finish-workout" class="btn btn-primary">
+              <span>✅ Selesai & Simpan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: HISTORY ==================== -->
+        <div id="tab-history" class="tab-pane">
+          <div class="section-header">
+            <h4>Riwayat Sesi Latihan</h4>
+            <button id="btn-reset-inline" class="text-link-btn">Reset Demo</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="card empty-state">
+              <span class="empty-emoji">📋</span>
+              <h5>Belum Ada Riwayat Sesi</h5>
+              <p>Buka tab Latihan AI untuk mulai berolahraga di depan kamera!</p>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Bottom Navigation Bar (3 Tabs) -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="tab-dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="tab-workout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>Latihan AI</span>
+        </button>
+        <button class="nav-item" data-tab="tab-history">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span>Riwayat</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- ==================== SETTINGS MODAL ==================== -->
+    <div id="settings-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3>⚙️ Pengaturan Aplikasi</h3>
+          <button id="btn-close-settings" class="close-btn" aria-label="Tutup">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="settings-group">
+            <h4>Alat Bantu Demo & Presentasi</h4>
+            <p class="settings-note">Gunakan tombol simulasi jika ingin menguji kenaikan peringkat (Beginner → Athlete) secara cepat sebelum tampil di depan dosen.</p>
+            <button id="btn-simulate" class="btn btn-secondary btn-block">
+              ⚡ Simulasi Masuk Sesi Latihan (+60 Poin)
+            </button>
+            <div class="two-col-btns">
+              <button id="btn-reset-all" class="btn btn-outline">Reset Poin ke 0</button>
+              <button id="btn-logout" class="btn btn-outline">Ganti Nama</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="settings-group">
+            <h4>Opsional: Sinkronisasi ThingSpeak</h4>
+            <p class="settings-note">Hanya diperlukan jika kamu juga mengirim data eksternal dari PictoBlox Desktop.</p>
+            <label class="input-label" for="input-channel-id">Channel ID</label>
+            <input type="text" id="input-channel-id" class="text-input" placeholder="Kosongkan jika pakai Kamera AI HP" inputmode="numeric" />
+
+            <label class="input-label" for="input-read-key">Read API Key</label>
+            <input type="text" id="input-read-key" class="text-input" placeholder="Opsional" autocomplete="off" />
+
+            <label class="toggle-row">
+              <span>Auto-Sync ThingSpeak (5 detik)</span>
+              <input type="checkbox" id="toggle-autosync" />
+            </label>
+
+            <p id="cloud-test-msg" class="status-feedback hidden"></p>
+            <button id="btn-save-cloud" class="btn btn-outline btn-block">Simpan Pengaturan Cloud</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RANK-UP CELEBRATION MODAL ==================== -->
+    <div id="rankup-modal" class="modal-backdrop hidden">
+      <div class="rankup-card">
+        <span class="pill-tag">NAIK PERINGKAT!</span>
+        <div id="rankup-emoji" class="rankup-big-emoji">🌿</div>
+        <h3 id="rankup-title">ACTIVE</h3>
+        <p id="rankup-msg">Konsistensi latihanmu membuahkan hasil luar biasa. Terus jaga pertumbuhan sehatmu!</p>
+        <button id="btn-close-rankup" class="btn btn-primary btn-block">Lanjutkan Latihan</button>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">Data latihan berhasil disimpan!</div>
+
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

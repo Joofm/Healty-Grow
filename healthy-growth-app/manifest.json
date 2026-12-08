@@ -1,0 +1,18 @@
+{
+  "name": "Healthy Growth — AI Home Gym",
+  "short_name": "Healthy Growth",
+  "description": "Smart AI Home Gym & Clean Wellness Companion",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F0FDF4",
+  "theme_color": "#15803D",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
