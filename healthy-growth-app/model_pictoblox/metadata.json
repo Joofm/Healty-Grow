@@ -1,0 +1,14 @@
+{
+  "projectName": "Healthy Growth - PictoBlox Pose Classifier",
+  "framework": "TensorFlow.js Layers Model (Sequential: 34 -> 1024 -> 4)",
+  "totalTrainingSamples": 1913,
+  "inputWidth": 480,
+  "inputHeight": 360,
+  "keypointsCount": 17,
+  "classes": [
+    "Netral",
+    "SquatBenar",
+    "PushUpBenar",
+    "PosturSalah"
+  ]
+}

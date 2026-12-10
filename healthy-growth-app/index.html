@@ -397,26 +397,6 @@
               <button id="btn-logout" class="btn btn-outline">Ganti Nama</button>
             </div>
           </div>
-
-          <div class="divider"></div>
-
-          <div class="settings-group">
-            <h4>Opsional: Sinkronisasi ThingSpeak</h4>
-            <p class="settings-note">Hanya diperlukan jika kamu juga mengirim data eksternal dari PictoBlox Desktop.</p>
-            <label class="input-label" for="input-channel-id">Channel ID</label>
-            <input type="text" id="input-channel-id" class="text-input" placeholder="Kosongkan jika pakai Kamera AI HP" inputmode="numeric" />
-
-            <label class="input-label" for="input-read-key">Read API Key</label>
-            <input type="text" id="input-read-key" class="text-input" placeholder="Opsional" autocomplete="off" />
-
-            <label class="toggle-row">
-              <span>Auto-Sync ThingSpeak (5 detik)</span>
-              <input type="checkbox" id="toggle-autosync" />
-            </label>
-
-            <p id="cloud-test-msg" class="status-feedback hidden"></p>
-            <button id="btn-save-cloud" class="btn btn-outline btn-block">Simpan Pengaturan Cloud</button>
-          </div>
         </div>
       </div>
     </div>
@@ -437,6 +417,6 @@
 
   </div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./js/frontend_ui.js"></script>
 </body>
 </html>

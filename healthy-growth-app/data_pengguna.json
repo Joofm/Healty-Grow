@@ -1,0 +1,30 @@
+{
+  "namaUser": "Joo",
+  "totalPoin": 270,
+  "totalSquat": 0,
+  "totalJJ": 0,
+  "totalPushup": 25,
+  "ttsEnabled": false,
+  "history": [
+    {
+      "time": "10.05.29",
+      "source": "Kamera AI",
+      "squat": 0,
+      "jj": 0,
+      "pushup": 7,
+      "points": 80,
+      "accuracy": 100,
+      "fatigue": 0
+    },
+    {
+      "time": "10.05.17",
+      "source": "Kamera AI",
+      "squat": 0,
+      "jj": 0,
+      "pushup": 18,
+      "points": 190,
+      "accuracy": 88,
+      "fatigue": 0
+    }
+  ]
+}

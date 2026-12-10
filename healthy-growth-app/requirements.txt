@@ -1,0 +1,6 @@
+# Daftar Library Python untuk Backend Healthy Growth
+# Cara instal: py -m pip install -r requirements.txt
+
+flask>=3.0.0
+numpy>=2.0.0
+cryptography>=42.0.0
